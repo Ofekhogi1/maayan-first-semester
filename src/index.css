@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Assistant', sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  background-color: #FFF8E7;
+}
+
+@layer utilities {
+  .text-shadow-gold {
+    text-shadow: 2px 2px 8px rgba(255, 199, 44, 0.6);
+  }
+  .text-shadow-red {
+    text-shadow: 2px 2px 8px rgba(218, 41, 28, 0.4);
+  }
+}

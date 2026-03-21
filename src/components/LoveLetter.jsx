@@ -97,13 +97,21 @@ export default function LoveLetter() {
                 {/* Letter header */}
                 <div
                   className="py-5 px-6"
-                  style={{ background: 'linear-gradient(135deg, #FFC72C, #ffdd6b)' }}
+                  style={{ background: 'linear-gradient(135deg, #DA291C, #b81f14)' }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-3xl">❤️</span>
+                    <motion.span
+                      animate={{ scale: [1, 1.2, 1] }}
+                      transition={{ repeat: Infinity, duration: 1.8 }}
+                      className="text-3xl"
+                    >
+                      ❤️
+                    </motion.span>
                     <div className="text-right">
-                      <p className="text-mcDark font-black text-xl">למעין היקרה שלי</p>
-                      <p className="text-mcDark opacity-60 text-xs font-medium">27.07.2023 — ועד תמיד</p>
+                      <p className="text-white font-black text-xl">מעין שלי, חיים שלי</p>
+                      <p className="text-mcYellow text-xs font-semibold opacity-90 mt-0.5">
+                        27.07.2023 — ועד תמיד 💛
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -118,20 +126,40 @@ export default function LoveLetter() {
                     lineHeight: '32px',
                   }}
                 >
-                  <p className="text-mcDark font-semibold text-base leading-8 whitespace-pre-line">
-                    {`מעין שלי,
-
-אני לא בטוח שיש מילים שמספיק טובות לתאר אותך, אבל אני הולך לנסות.
-
-את החכמה, הסקרנית, החמודה הכי הכי של כולן.
-את פסיכולוגית מהלב — לא רק מהספרים.
-
-הסמסטר הזה היה קשה, ואת עברת אותו בטירוף.
-גאה בך כל כך, יותר ממה שאפשר לבטא.
-
-אוהב אותך עד הירח ובחזרה —
-                    ושושו שלך ❤️`}
-                  </p>
+                  <div className="text-mcDark text-base leading-8 space-y-4">
+                    <p>
+                      אני לא בטוח שיש מילים שמספיק טובות לתאר אותך,
+                      אבל אני הולך לנסות.
+                    </p>
+                    <p>
+                      את הבן אדם הכי חכם ואחראי שאני מכיר{' '}
+                      <span className="font-black text-mcRed">(אחרי אמא שלך 😄)</span>
+                      {' '}— אני גאה בך עד סוף העולם.
+                    </p>
+                    <p>
+                      גאה בך על ההשקעה שלך, המסירות שלך,
+                      והרצון שכל דבר שאת עושה יהיה מושלם.
+                    </p>
+                    <div
+                      className="rounded-xl px-4 py-3 font-bold text-center"
+                      style={{ background: 'linear-gradient(135deg, #FFC72C22, #FFC72C44)', borderRight: '4px solid #FFC72C' }}
+                    >
+                      הסמסטר הזה היה קשה — ואת עברת אותו בהצלחה רבה. 🏆<br />
+                      אני הכי הכי שמח בשבילך בעולם הזה!
+                    </div>
+                    <p>
+                      מאחל לך שכל הסמסטרים הבאים יהיו כמו זה
+                      ואפילו טובים יותר — ושתמצי את הפוטנציאל שלך
+                      במה שתבחרי, יפה שלי.
+                    </p>
+                    <p>
+                      אני תמיד מאחורייך, בכל מה שתבחרי ולאן שתלכי. 🤍
+                    </p>
+                    <p className="font-black text-lg pt-2" style={{ color: '#DA291C' }}>
+                      אוהב אותך המון —<br />
+                      ושושו שלך ❤️
+                    </p>
+                  </div>
                 </div>
 
                 {/* Close button */}

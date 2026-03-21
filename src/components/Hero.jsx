@@ -134,7 +134,7 @@ export default function Hero() {
           color: '#27251F',
         }}
       >
-        צפי בציונים שלי 🏆
+        צפי בציונים שלך 🏆
       </motion.button>
 
       {/* Scroll indicator */}

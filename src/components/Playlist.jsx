@@ -8,7 +8,7 @@ const songs = [
     emoji: '❤️',
     description: 'השיר שמרגש את שנינו כל פעם מחדש',
     color: '#DA291C',
-    spotifyUrl: '#',
+    spotifyId: '0QDGzInNYjTlYI28Xq7slK',
   },
   {
     title: 'צוחקת ובוכה',
@@ -16,7 +16,7 @@ const songs = [
     emoji: '🚗',
     description: 'כיף לצרוח ביחד באוטו בכל הכוח',
     color: '#b81f14',
-    spotifyUrl: '#',
+    spotifyId: '2fewVF6oOGKux69rHGbPMq',
   },
   {
     title: 'באמת של האמת',
@@ -24,7 +24,7 @@ const songs = [
     emoji: '✨',
     description: 'השיר החדש שמעין מתה עליו',
     color: '#27251F',
-    spotifyUrl: '#',
+    spotifyId: '3Dx920qUWdBswFizsT1PxR',
   },
   {
     title: 'ממעמקים',
@@ -32,7 +32,7 @@ const songs = [
     emoji: '💍',
     description: 'אולי השיר שנרקוד עליו יום אחד בחופה...',
     color: '#4a1a6b',
-    spotifyUrl: '#',
+    spotifyId: '3tsXhj5i9tXNcLPKTY1bfJ',
   },
   {
     title: 'סיבת הסיבות',
@@ -40,7 +40,7 @@ const songs = [
     emoji: '🥹',
     description: 'השיר שגורם למעין לבכות מרוב יופי',
     color: '#1a4a6b',
-    spotifyUrl: '#',
+    spotifyId: '6sADtPKtORAMZP3GQhOsHv',
   },
 ]
 
@@ -77,8 +77,8 @@ export default function Playlist() {
         {/* Song list */}
         <div className="space-y-3">
           {songs.map((song, i) => (
+            <React.Fragment key={i}>
             <motion.div
-              key={i}
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -157,6 +157,30 @@ export default function Playlist() {
                 <span className="text-lg">{playing === i ? '⏸' : '▶'}</span>
               </div>
             </motion.div>
+
+            {/* Spotify embed */}
+            <AnimatePresence>
+              {playing === i && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="overflow-hidden rounded-2xl mt-1 mb-2"
+                >
+                  <iframe
+                    src={`https://open.spotify.com/embed/track/${song.spotifyId}?utm_source=generator&theme=0`}
+                    width="100%"
+                    height="152"
+                    frameBorder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    className="rounded-2xl"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+            </React.Fragment>
           ))}
         </div>
 

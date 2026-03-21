@@ -1,17 +1,47 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-// Replace emoji/caption placeholders with real photos:
-// image: '/photos/photo1.jpg'  (put your images in /public/photos/)
 const photos = [
-  { emoji: '🌅', caption: 'הזריחה הראשונה שלנו', date: 'יולי 2023', bg: '#DA291C' },
-  { emoji: '🍕', caption: 'הפיצה המיתולוגית', date: 'אוגוסט 2023', bg: '#27251F' },
-  { emoji: '🌊', caption: 'יום בים', date: 'קיץ 2023', bg: '#1a6b8a' },
-  { emoji: '🎬', caption: 'סרט ביחד', date: 'סתיו 2023', bg: '#4a1a6b' },
-  { emoji: '☕', caption: 'בוקר קפה', date: 'חורף 2023', bg: '#6b3a1a' },
-  { emoji: '🎂', caption: 'יום הולדת', date: '2024', bg: '#DA291C' },
-  { emoji: '🌸', caption: 'פריחת האביב שלנו', date: 'אביב 2024', bg: '#8a1a4a' },
-  { emoji: '🤩', caption: 'הפרצוף שלך כשאני מפתיע', date: 'תמיד', bg: '#1a4a6b' },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.41.17.jpeg',
+    caption: 'I\'m Lovin\' It 🍔',
+    sub: 'הבורגרית האהובה שלי',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.34.33.jpeg',
+    caption: 'כשהפיצה מגיעה לשולחן 🍕',
+    sub: 'הפרצוף הכי יפה שראיתי',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.34.47.jpeg',
+    caption: 'ים + שמש + את = ❤️',
+    sub: 'הקיץ הכי טוב שלנו',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.34.12.jpeg',
+    caption: 'שקיעה ונשיקה 🌅',
+    sub: 'הקומבינציה המושלמת',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.39.11.jpeg',
+    caption: 'תמיד עם נשיקה זמינה 😘',
+    sub: 'כי אני לא יכול בלי',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.40.05.jpeg',
+    caption: 'מסתובבים בעולם ביחד 🌍',
+    sub: 'כי כל מקום יפה איתך',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.40.24.jpeg',
+    caption: 'כשמתלבשים יפה 🖤',
+    sub: 'הכי יפה בחדר — תמיד',
+  },
+  {
+    src: '/photos/WhatsApp Image 2026-03-21 at 22.40.40.jpeg',
+    caption: 'הפסיכולוגית בעבודה ☕📚',
+    sub: 'המצטיינת שלי',
+  },
 ]
 
 export default function PhotoGallery() {
@@ -39,9 +69,6 @@ export default function PhotoGallery() {
           <p className="text-gray-500 font-medium">
             כל תמונה שווה אלף מילים ❤️
           </p>
-          <p className="text-gray-400 text-sm mt-1 italic">
-            * הוסף תמונות אמיתיות ל־/public/photos/
-          </p>
         </motion.div>
 
         {/* Grid */}
@@ -56,21 +83,22 @@ export default function PhotoGallery() {
               whileHover={{ scale: 1.05, zIndex: 10 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setSelected(i)}
-              className="aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-lg relative"
-              style={{ background: photo.bg }}
+              className="aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-lg relative bg-gray-900"
             >
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-2">
-                <span className="text-5xl mb-2">{photo.emoji}</span>
-                <p className="text-white font-bold text-xs leading-tight">{photo.caption}</p>
-                <p className="text-white opacity-60 text-xs mt-1">{photo.date}</p>
-              </div>
-              {/* Hover overlay */}
+              <img
+                src={photo.src}
+                alt={photo.caption}
+                className="w-full h-full object-cover"
+              />
+              {/* Caption overlay on hover */}
               <motion.div
-                className="absolute inset-0 rounded-2xl"
-                style={{ background: 'rgba(255,199,44,0.15)' }}
+                className="absolute inset-0 flex flex-col items-end justify-end p-3 text-right"
+                style={{ background: 'linear-gradient(to top, rgba(39,37,31,0.85) 0%, transparent 60%)' }}
                 initial={{ opacity: 0 }}
                 whileHover={{ opacity: 1 }}
-              />
+              >
+                <p className="text-white font-bold text-xs leading-tight">{photo.caption}</p>
+              </motion.div>
             </motion.div>
           ))}
         </div>
@@ -82,8 +110,8 @@ export default function PhotoGallery() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-6"
-              style={{ backdropFilter: 'blur(10px)', background: 'rgba(39,37,31,0.85)' }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4"
+              style={{ backdropFilter: 'blur(12px)', background: 'rgba(39,37,31,0.9)' }}
               onClick={() => setSelected(null)}
             >
               <motion.div
@@ -91,29 +119,40 @@ export default function PhotoGallery() {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.7, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="w-72 h-72 md:w-96 md:h-96 rounded-3xl flex flex-col items-center justify-center shadow-2xl relative"
-                style={{ background: photos[selected].bg }}
+                className="relative max-w-sm w-full rounded-3xl overflow-hidden shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
-                <span className="text-8xl mb-4">{photos[selected].emoji}</span>
-                <p className="text-white font-black text-2xl text-center px-6">
-                  {photos[selected].caption}
-                </p>
-                <p className="text-mcYellow font-bold text-sm mt-2">
-                  {photos[selected].date}
-                </p>
+                <img
+                  src={photos[selected].src}
+                  alt={photos[selected].caption}
+                  className="w-full object-cover max-h-[70vh]"
+                />
+                <div className="absolute bottom-0 inset-x-0 p-4 text-right"
+                  style={{ background: 'linear-gradient(to top, rgba(39,37,31,0.95), transparent)' }}>
+                  <p className="text-white font-black text-lg leading-tight">{photos[selected].caption}</p>
+                  <p className="text-mcYellow font-medium text-sm mt-1">{photos[selected].sub}</p>
+                </div>
                 {/* Nav arrows */}
                 <button
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white text-3xl font-black opacity-70 hover:opacity-100"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white text-xl font-black shadow-lg"
+                  style={{ background: 'rgba(218,41,28,0.85)' }}
                   onClick={(e) => { e.stopPropagation(); setSelected((selected - 1 + photos.length) % photos.length) }}
                 >
                   ›
                 </button>
                 <button
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white text-3xl font-black opacity-70 hover:opacity-100"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white text-xl font-black shadow-lg"
+                  style={{ background: 'rgba(218,41,28,0.85)' }}
                   onClick={(e) => { e.stopPropagation(); setSelected((selected + 1) % photos.length) }}
                 >
                   ‹
+                </button>
+                <button
+                  className="absolute top-3 left-3 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-black shadow-lg"
+                  style={{ background: 'rgba(39,37,31,0.7)' }}
+                  onClick={() => setSelected(null)}
+                >
+                  ✕
                 </button>
               </motion.div>
             </motion.div>

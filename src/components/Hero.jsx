@@ -95,7 +95,7 @@ export default function Hero() {
         מוענקת בגאווה ובאהבה עצומה 💛
       </motion.p>
 
-      {/* Avatar placeholder */}
+      {/* Photo */}
       <motion.div
         initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -103,13 +103,14 @@ export default function Hero() {
         className="mb-10 relative"
       >
         <div
-          className="w-36 h-36 md:w-44 md:h-44 rounded-full flex items-center justify-center text-7xl md:text-8xl shadow-2xl border-4"
-          style={{
-            background: 'linear-gradient(135deg, #FFC72C, #ffdd6b)',
-            borderColor: '#FFC72C',
-          }}
+          className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden shadow-2xl border-4"
+          style={{ borderColor: '#FFC72C' }}
         >
-          🧠
+          <img
+            src="/photos/WhatsApp Image 2026-03-21 at 22.40.40.jpeg"
+            alt="מעין"
+            className="w-full h-full object-cover"
+          />
         </div>
         <div
           className="absolute -bottom-2 -left-2 w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-lg border-2 border-white"

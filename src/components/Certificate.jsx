@@ -2,65 +2,110 @@ import React from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 
-const courses = [
-  { name: 'מבוא לפסיכולוגיה', grade: 98, emoji: '🧠' },
-  { name: 'סטטיסטיקה לפסיכולוגים', grade: 95, emoji: '📊' },
-  { name: 'פסיכולוגיה פיזיולוגית', grade: 97, emoji: '🔬' },
-  { name: 'פסיכולוגיה התפתחותית', grade: 96, emoji: '👶' },
-  { name: 'פסיכופתולוגיה', grade: 94, emoji: '📋' },
-  { name: 'מדעי המוח', grade: 99, emoji: '⚡' },
-  { name: 'שיטות מחקר', grade: 95, emoji: '🔭' },
-  { name: 'פסיכולוגיה חברתית', grade: 98, emoji: '👥' },
+const psychCourses = [
+  { name: 'מבוא למדעי הפסיכולוגיה', grade: 96, credits: 2, emoji: '🧠' },
+  { name: 'סטטיסטיקה למדעי הפסיכולוגיה א׳', grade: 93, credits: 4, emoji: '📊' },
+  { name: 'פסיכולוגיה פיזיולוגית א׳', grade: 86, credits: 2, emoji: '🔬' },
+  { name: 'שעות ניסוי בפסיכולוגיה', grade: null, credits: 0, emoji: '✅', pass: true },
 ]
 
-const average = Math.round(courses.reduce((s, c) => s + c.grade, 0) / courses.length)
+const enrichmentCourses = [
+  { name: 'הגנום האנושי — שיטות, הבנה והשלכות', grade: 100, credits: 2, emoji: '🧬' },
+  { name: 'מדע הבישול', grade: 100, credits: 2, emoji: '👨‍🍳' },
+  { name: 'ללמוד איך ללמוד', grade: 100, credits: 2, emoji: '📚' },
+  { name: 'פילוסופיה בקולנוע', grade: 88, credits: 2, emoji: '🎬' },
+  { name: 'וירוסים — תאים, וירוסים וחיסונים', grade: 96, credits: 2, emoji: '🦠' },
+  { name: 'תלמה ולואיז באקדמיה: קרימינולוגיה ומגדר', grade: null, credits: 2, emoji: '⚖️', pending: true },
+]
+
+const weightedAvg = (list) => {
+  const graded = list.filter(c => c.grade !== null && !c.pass)
+  const totalW = graded.reduce((s, c) => s + c.credits, 0)
+  if (!totalW) return 0
+  return (graded.reduce((s, c) => s + c.grade * c.credits, 0) / totalW).toFixed(2)
+}
+
+const psychAvg = weightedAvg(psychCourses)   // 92.00
+const enrichAvg = weightedAvg(enrichmentCourses) // 96.80
+
+function gradeStyle(grade) {
+  if (grade === 100) return { bg: 'linear-gradient(135deg, #FFC72C, #ffdd6b)', color: '#27251F' }
+  if (grade >= 90) return { bg: 'linear-gradient(135deg, #DA291C, #e85a51)', color: '#fff' }
+  return { bg: 'linear-gradient(135deg, #27251F, #4a4743)', color: '#FFC72C' }
+}
+
+function stars(grade) {
+  if (grade === 100) return '⭐⭐⭐⭐⭐'
+  if (grade >= 90) return '⭐⭐⭐⭐'
+  return '⭐⭐⭐'
+}
 
 function GradeRow({ course, index }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
+  const { bg, color } = course.grade ? gradeStyle(course.grade) : { bg: '#e5e7eb', color: '#6b7280' }
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, x: 60 }}
       animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.1, type: 'spring', stiffness: 100 }}
-      className="flex items-center gap-4 px-6 py-4 rounded-2xl mb-3 shadow-md"
+      transition={{ duration: 0.5, delay: index * 0.08, type: 'spring', stiffness: 100 }}
+      className="flex items-center gap-4 px-5 py-4 rounded-2xl mb-3 shadow-md"
       style={{
         background: index % 2 === 0 ? '#fff' : '#FFF8E7',
         borderRight: '5px solid #FFC72C',
       }}
     >
-      {/* Emoji */}
-      <span className="text-3xl">{course.emoji}</span>
+      <span className="text-2xl flex-shrink-0">{course.emoji}</span>
 
-      {/* Course name */}
-      <div className="flex-1 text-right">
-        <p className="font-bold text-mcDark text-lg leading-tight">{course.name}</p>
-        <p className="text-xs text-gray-500 font-medium">Psychology Dept.</p>
+      <div className="flex-1 text-right min-w-0">
+        <p className="font-bold text-mcDark text-base leading-tight">{course.name}</p>
+        {course.credits > 0 && (
+          <p className="text-xs text-gray-400 font-medium">{course.credits} ש"ס</p>
+        )}
       </div>
 
       {/* Grade badge */}
-      <div
-        className="w-16 h-16 rounded-2xl flex flex-col items-center justify-center shadow-inner flex-shrink-0"
-        style={{
-          background:
-            course.grade >= 98
-              ? 'linear-gradient(135deg, #FFC72C, #ffdd6b)'
-              : course.grade >= 96
-              ? 'linear-gradient(135deg, #DA291C, #e85a51)'
-              : 'linear-gradient(135deg, #27251F, #4a4743)',
-          color: course.grade >= 96 && course.grade < 98 ? '#fff' : course.grade < 96 ? '#FFC72C' : '#27251F',
-        }}
-      >
-        <span className="font-black text-xl leading-none">{course.grade}</span>
-        <span className="text-xs font-bold opacity-80">נקודות</span>
-      </div>
+      {course.pass ? (
+        <div className="w-16 h-14 rounded-2xl flex flex-col items-center justify-center flex-shrink-0"
+          style={{ background: 'linear-gradient(135deg, #16a34a, #22c55e)', color: '#fff' }}>
+          <span className="font-black text-lg leading-none">עבר</span>
+          <span className="text-xs font-bold opacity-80">✓</span>
+        </div>
+      ) : course.pending ? (
+        <div className="w-16 h-14 rounded-2xl flex flex-col items-center justify-center flex-shrink-0"
+          style={{ bg, background: '#e5e7eb', color: '#9ca3af' }}>
+          <span className="font-black text-sm leading-none">ממתין</span>
+          <span className="text-xs font-bold opacity-80">⏳</span>
+        </div>
+      ) : (
+        <div className="w-16 h-14 rounded-2xl flex flex-col items-center justify-center shadow-inner flex-shrink-0"
+          style={{ background: bg, color }}>
+          <span className="font-black text-2xl leading-none">{course.grade}</span>
+          <span className="text-xs font-bold opacity-80">ציון</span>
+        </div>
+      )}
 
-      {/* Stars */}
-      <div className="flex-shrink-0 text-mcYellow text-lg tracking-tight">
-        ⭐⭐⭐⭐⭐
+      <div className="flex-shrink-0 text-base">
+        {course.grade ? stars(course.grade) : ''}
       </div>
+    </motion.div>
+  )
+}
+
+function SectionHeader({ title, avg, delay = 0 }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay }}
+      className="flex items-center justify-between px-4 py-2 rounded-xl mb-4 mt-6"
+      style={{ background: '#27251F' }}
+    >
+      <span className="text-mcYellow font-black text-sm">ממוצע: {avg}</span>
+      <span className="text-white font-bold text-sm">{title}</span>
     </motion.div>
   )
 }
@@ -103,9 +148,18 @@ export default function Certificate() {
           </div>
         </motion.div>
 
-        {/* Course rows */}
+        {/* Psychology courses */}
+        <SectionHeader title="🧠 קורסי פסיכולוגיה" avg={psychAvg} delay={0} />
         <div>
-          {courses.map((course, i) => (
+          {psychCourses.map((course, i) => (
+            <GradeRow key={course.name} course={course} index={i} />
+          ))}
+        </div>
+
+        {/* Enrichment courses */}
+        <SectionHeader title="✨ חטיבת העשרה" avg={enrichAvg} delay={0.1} />
+        <div>
+          {enrichmentCourses.map((course, i) => (
             <GradeRow key={course.name} course={course} index={i} />
           ))}
         </div>
@@ -122,8 +176,18 @@ export default function Certificate() {
             className="py-6 px-8 text-center"
             style={{ background: 'linear-gradient(135deg, #FFC72C, #ffdd6b)' }}
           >
-            <p className="text-mcDark font-black text-xl mb-1">ממוצע כללי</p>
-            <p className="text-mcDark font-black text-6xl mb-2">{average}</p>
+            <p className="text-mcDark font-black text-xl mb-1">ממוצע משוקלל כולל</p>
+            <div className="flex justify-center gap-8 mb-3">
+              <div className="text-center">
+                <p className="text-mcDark font-black text-4xl">{psychAvg}</p>
+                <p className="text-mcDark text-xs font-bold opacity-70">פסיכולוגיה</p>
+              </div>
+              <div className="text-mcDark font-black text-4xl self-center opacity-40">|</div>
+              <div className="text-center">
+                <p className="text-mcDark font-black text-4xl">{enrichAvg}</p>
+                <p className="text-mcDark text-xs font-bold opacity-70">חטיבת העשרה</p>
+              </div>
+            </div>
             <div className="flex items-center justify-center gap-2 text-mcDark">
               <span className="text-3xl">🏆</span>
               <span className="font-black text-2xl">מצטיינת!</span>

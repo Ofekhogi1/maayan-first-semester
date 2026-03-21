@@ -157,7 +157,7 @@ export default function LoveLetter() {
                     </p>
                     <p className="font-black text-lg pt-2" style={{ color: '#DA291C' }}>
                       אוהב אותך המון —<br />
-                      ושושו שלך ❤️
+                      שושו שלך ❤️
                     </p>
                   </div>
                 </div>
